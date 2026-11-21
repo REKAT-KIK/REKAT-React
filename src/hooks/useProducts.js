@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { menuProducts } from '../data/menuProducts';
+import axios from 'axios';
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
 
 export function useProducts() {
   const [products, setProducts] = useState([]);
@@ -7,18 +9,22 @@ export function useProducts() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    try {
-      setLoading(true);
-      
-      const localData = localStorage.getItem('products');
-      const dataToUse = localData ? JSON.parse(localData) : menuProducts;
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        
+        const response = await axios.get(`${API_BASE_URL}/products`);
 
-      setProducts(dataToUse);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
+        setProducts(response.data.data || response.data);
+      } catch (err) {
+        console.error('Error fetching products:', err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchProducts();
   }, []);
 
   return { products, loading, error };

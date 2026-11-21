@@ -16,8 +16,8 @@ function Footer() {
 
         <div>
           <h4>Connect</h4>
-          <a href="#">Instagram</a>
-          <a href="#">WhatsApp</a>
+          <a href="https://www.instagram.com/oveliabakes?utm_source=ig_web_button_share_sheet&obrf=ZDNlZDc0MzIxNw==" target="_blank"rel="noopener noreferrer">Instagram</a>
+          <a href="https://wa.me/6285720712498?text=Halo Ovelia, saya mau pesan kue." target="_blank"rel="noopener noreferrer">WhatsApp</a>
         </div>
       </div>
 

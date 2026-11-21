@@ -1,21 +1,42 @@
 import { useTilt } from "../hooks/useTilt";
 
-function ProductCard({ name, desc, price, badge, image }) {
+function ProductCard(props) {
   const tilt = useTilt();
+
+  const name = props.name || props.nama || props.nama_produk || "Menu";
+  const desc = props.desc || props.description || props.deskripsi;
+  const rawPrice = props.price ?? props.harga ?? 0;
+  const numPrice = Number(rawPrice);
+  const badge = props.badge;
+
+  let image = props.image || props.img || props.foto_produk || "/images/tiramisu.jpg";
+  if (image && !image.startsWith("http") && !image.startsWith("/")) {
+    image = `/images/${image}`;
+  }
 
   return (
     <article className="card" ref={tilt.ref} onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
       <div className="card__media">
         {badge && <span className="card__badge">{badge}</span>}
-        <img src={image} alt={name} />
+        <img
+          src={image}
+          alt={name}
+          onError={(e) => {
+            console.warn(`[ProductCard] Gambar gagal dimuat untuk "${name}":`, image);
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = "/images/tiramisu.jpg";
+          }}
+        />
       </div>
 
       <div className="card__body">
         <div className="card__row">
           <h3>{name}</h3>
-          <span className="card__price">{price / 1000}k</span>
+          <span className="card__price">
+            {!isNaN(numPrice) && numPrice > 0 ? `${numPrice / 1000}k` : "-"}
+          </span>
         </div>
-        <p>{desc}</p>
+        {desc && <p>{desc}</p>}
       </div>
     </article>
   );
