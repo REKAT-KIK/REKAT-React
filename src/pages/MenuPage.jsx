@@ -13,8 +13,13 @@ function MenuPage() {
   const [activeCategory, setActiveCategory] = useState('All Items');
 
   const filteredProducts = activeCategory === 'All Items'
-    ? products
-    : products.filter((product) => product.category === activeCategory);
+  ? products
+  : activeCategory === 'Other'
+    ? products.filter((p) => {
+        const cat = (p.category || '').toLowerCase();
+        return cat !== 'tiramisu' && cat !== 'cheesecake';
+      })
+    : products.filter((p) => (p.category || '').toLowerCase() === activeCategory.toLowerCase());
 
   return (
     <>
