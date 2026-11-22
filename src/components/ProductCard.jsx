@@ -1,6 +1,17 @@
+import { memo } from "react";
 import { useTilt } from "../hooks/useTilt";
 
-function ProductCard(props) {
+const FALLBACK_IMAGE = "/images/tiramisu.jpg";
+
+function resolveImageUrl(props) {
+  let image = props.image || props.img || props.foto_produk || FALLBACK_IMAGE;
+  if (image && !image.startsWith("http") && !image.startsWith("/")) {
+    image = `/images/${image}`;
+  }
+  return image;
+}
+
+const ProductCard = memo(function ProductCard(props) {
   const tilt = useTilt();
 
   const name = props.name || props.nama || props.nama_produk || "Menu";
@@ -8,23 +19,26 @@ function ProductCard(props) {
   const rawPrice = props.price ?? props.harga ?? 0;
   const numPrice = Number(rawPrice);
   const badge = props.badge;
-
-  let image = props.image || props.img || props.foto_produk || "/images/tiramisu.jpg";
-  if (image && !image.startsWith("http") && !image.startsWith("/")) {
-    image = `/images/${image}`;
-  }
+  const image = resolveImageUrl(props);
 
   return (
-    <article className="card" ref={tilt.ref} onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
+    <article
+      className="card"
+      ref={tilt.ref}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+    >
       <div className="card__media">
         {badge && <span className="card__badge">{badge}</span>}
         <img
           src={image}
           alt={name}
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             console.warn(`[ProductCard] Gambar gagal dimuat untuk "${name}":`, image);
             e.currentTarget.onerror = null;
-            e.currentTarget.src = "/images/tiramisu.jpg";
+            e.currentTarget.src = FALLBACK_IMAGE;
           }}
         />
       </div>
@@ -40,6 +54,6 @@ function ProductCard(props) {
       </div>
     </article>
   );
-}
+});
 
 export default ProductCard;

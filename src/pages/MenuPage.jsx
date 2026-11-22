@@ -5,6 +5,7 @@ import CategoryFilter from '../components/CategoryFilter';
 import ProductCard from '../components/ProductCard';
 import Reveal from '../components/Reveals';
 import { useProducts } from '../hooks/useProducts';
+import SkeletonLoading from '../components/SkeletonLoading';
 
 const categories = ['All Items', 'Tiramisu', 'Cheesecake', 'Other'];
 
@@ -44,7 +45,7 @@ function MenuPage() {
               onSelect={setActiveCategory}
             />
 
-            {loading && <p className="status">Memuat menu...</p>}
+            {loading && <SkeletonLoading count={4} />}
             {error && <p className="status">Gagal memuat menu ({error}). Coba lagi nanti.</p>}
 
             {!loading && !error && (
