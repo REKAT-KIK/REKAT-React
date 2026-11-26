@@ -1,3 +1,4 @@
+// Section informasi lokasi offline stand akhir pekan dan integrasi peta Google Maps.
 import { MapPin, Clock } from 'lucide-react';
 import Reveal from './Reveals';
 
@@ -5,6 +6,7 @@ function FindUs() {
   return (
     <section id="find-us" className="find-us">
       <div className="container find-us__inner">
+        {/* Informasi jadwal dan alamat stand offline */}
         <Reveal className="find-us__text">
           <h2>Find Us Online & Our Weekend Stand!</h2>
           <p>
@@ -23,6 +25,7 @@ function FindUs() {
           </div>
         </Reveal>
         
+        {/* Embed peta lokasi Google Maps */}
         <Reveal delay={150}>
           <iframe
           className="find-us__map"

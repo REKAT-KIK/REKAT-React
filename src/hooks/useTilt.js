@@ -1,8 +1,10 @@
+// Custom hook untuk efek kemiringan kartu interaktif (3D tilt) yang mengikuti posisi kursor mouse.
 import { useRef } from 'react';
 
 export function useTilt(maxTilt = 8) {
     const ref = useRef(null);
 
+    // Menghitung derajat rotasi 3D berdasarkan posisi mouse di atas elemen
     function onMouseMove(e) {
         const el = ref.current;
         if (!el) return;
@@ -14,6 +16,7 @@ export function useTilt(maxTilt = 8) {
         el.style.setProperty('--tilt-scale', '1.03');
     }
 
+    // Mengembalikan transformasi elemen ke posisi normal saat kursor keluar
     function onMouseLeave() {
         const el = ref.current;
         if (!el) return;

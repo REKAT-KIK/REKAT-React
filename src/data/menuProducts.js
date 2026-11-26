@@ -1,3 +1,4 @@
+// Dataset statis daftar lengkap menu produk beserta kategori, harga, dan gambar.
 export const menuProducts = [
   { id: 1, name: 'Tiramisu Premium', desc: '280 ml', price: 38000, badge: 'Best Seller', category: 'Tiramisu', image: '/images/tiramisu premium.jpg' },
   { id: 2, name: 'Tiramisu', desc: '250 ml', price: 30000, category: 'Tiramisu', image: '/images/tiramisu.jpg' },

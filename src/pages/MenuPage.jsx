@@ -1,3 +1,4 @@
+// Halaman menu katalog lengkap dengan fitur filter kategori dan pengambilan data dari backend.
 import { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -7,12 +8,15 @@ import Reveal from '../components/Reveals';
 import { useProducts } from '../hooks/useProducts';
 import SkeletonLoading from '../components/SkeletonLoading';
 
+// Daftar opsi kategori produk
 const categories = ['All Items', 'Tiramisu', 'Cheesecake', 'Other'];
 
 function MenuPage() {
+  // Pengambilan data produk dari backend melalui custom hook
   const { products, loading, error } = useProducts();
   const [activeCategory, setActiveCategory] = useState('All Items');
 
+  // Logika penyaringan produk berdasarkan kategori yang dipilih
   const filteredProducts = activeCategory === 'All Items'
   ? products
   : activeCategory === 'Other'
@@ -39,15 +43,18 @@ function MenuPage() {
 
         <section className="menu-list">
           <div className="container">
+            {/* Filter kategori menu */}
             <CategoryFilter
               categories={categories}
               active={activeCategory}
               onSelect={setActiveCategory}
             />
 
-            {loading && <SkeletonLoading count={4} />}
+            {/* Tampilan skeleton saat loading dan pesan error saat fetch backend gagal */}
+            {loading && <SkeletonLoading count={5} />}
             {error && <p className="status">Gagal memuat menu ({error}). Coba lagi nanti.</p>}
 
+            {/* Render grid produk hasil filter */}
             {!loading && !error && (
               <div className="bakes__grid" key={activeCategory}>
                 {filteredProducts.map((product, index) => (

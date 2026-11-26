@@ -1,3 +1,4 @@
+// Komponen placeholder skeleton animasi saat data menu masih dalam proses pemuatan dari backend.
 function SkeletonCard() {
   return (
     <article className="card skeleton-card" aria-hidden="true">
@@ -13,8 +14,9 @@ function SkeletonCard() {
   );
 }
 
-export default function SkeletonLoading({ count = 4 }) {
+export default function SkeletonLoading({ count = 5 }) {
   return (
+    // Render sejumlah kartu skeleton placeholder
     <div className="bakes__grid skeleton-grid" role="status" aria-label="Memuat menu">
       {Array.from({ length: count }).map((_, index) => (
         <SkeletonCard key={index} />
