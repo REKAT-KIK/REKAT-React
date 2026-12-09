@@ -18,7 +18,7 @@ export function useProducts() {
         setLoading(true);
         
         // Mengambil daftar produk dari backend
-        const response = await axios.get(`${API_BASE_URL}/products`);
+        const response = await axios.get(`${API_BASE_URL}/api/products`);
 
         // Menyimpan data produk ke state
         setProducts(response.data.data || response.data);
