@@ -5,7 +5,7 @@ import { createRipple } from '../lib/ripple';
 import { burstConfetti } from '../lib/confetti';
 
 // Konfigurasi nomor WhatsApp admin dan template pesan awal
-const PHONE_NUMBER = '6285720712498';
+const PHONE_NUMBER = '6285964335804';
 const MESSAGE = 'Halo Ovelia, saya mau pesan kue.';
 
 function OrderCTA() {
